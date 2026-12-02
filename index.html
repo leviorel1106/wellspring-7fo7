@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Wellspring × Orel Levi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;700&family=Parisienne&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Wellspring's own world: navy, sky, sea light, serif headlines, one handwritten line per chapter. Editorial pitch read top to bottom in a meeting. */
+:root{
+  --sky:#f3f7fa; --paper:#ffffff; --mist:#e3ecf3; --navy:#0f5378; --navy-deep:#0a3650; --night:#071a28; --blue:#6d96b4; --blue-soft:#a9c9e0;
+  --sand:#b89a72; --sand-soft:#f5efe6; --ink:#13283a; --muted:#5a6f80; --line:#d6e2eb; --ok:#2f8f6b;
+  --head:"Frank Ruhl Libre","PT Serif",Georgia,serif; --body:"Heebo",Arial,sans-serif; --script:"Parisienne",cursive; --en:"PT Serif",Georgia,serif;
+  --shadow:0 30px 70px -30px rgba(10,54,80,.35);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--sky);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.7;direction:rtl;margin:0;-webkit-font-smoothing:antialiased}
+.in{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.12;text-wrap:balance;color:var(--navy-deep);letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.8vw,56px);font-weight:700}
+h3{font-size:25px;font-weight:700}
+p{margin:0}
+.script{font-family:var(--script);color:var(--blue);font-size:clamp(28px,3.6vw,42px);line-height:1.1;direction:ltr;display:block}
+.en{font-family:var(--en);direction:ltr;unicode-bidi:isolate}
+section{padding-block:clamp(72px,10vw,128px)}
+.chap{display:flex;align-items:center;gap:14px;color:var(--blue);font-size:13px;letter-spacing:.16em;font-weight:500;margin-bottom:18px}
+.chap b{font-family:var(--en);font-size:15px;color:var(--sand);letter-spacing:.08em}
+.chap::after{content:"";height:1px;flex:1;max-width:120px;background:linear-gradient(90deg,transparent,var(--line))}
+.sec-head{display:flex;flex-direction:column;gap:14px;margin-bottom:52px;max-width:780px}
+.lead{font-size:19px;color:var(--muted);max-width:60ch}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(7,26,40,.9);backdrop-filter:blur(10px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--night)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.top img{height:32px;width:auto;display:block}
+.top .x{color:#fff;opacity:.5;font-family:var(--en);font-size:18px}
+.top .pair{display:flex;align-items:center;gap:16px}
+.top nav{display:flex;gap:22px}
+.top nav a{color:#c9dbe8;text-decoration:none;font-size:14px}
+.top nav a:hover{color:#fff}
+@media (max-width:760px){.top nav{display:none}}
+.prog{position:absolute;bottom:0;right:0;height:2px;width:100%;background:linear-gradient(90deg,var(--sand),#e8d6bb);transform-origin:right;transform:scaleX(0)}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;overflow:hidden;background:var(--night);padding:0}
+.hero .bg{position:absolute;inset:0;background:url("c/villa_pool.jpg") center 62%/cover no-repeat;transform:scale(1.05);animation:drift 30s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,26,40,.92) 0%,rgba(7,26,40,.55) 42%,rgba(7,26,40,.05) 75%),linear-gradient(270deg,rgba(7,26,40,.55),transparent 60%)}
+@keyframes drift{to{transform:scale(1.13) translateX(-2%)}}
+.hero .in{position:relative;z-index:2;width:100%;padding-block:90px 70px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end}
+@media (max-width:900px){.hero .in{grid-template-columns:1fr}}
+.hero .box{display:flex;flex-direction:column;gap:22px}
+.hero .script{color:var(--blue-soft)}
+.hero h1{font-size:clamp(42px,6.6vw,84px);font-weight:900;color:#fff}
+.hero h1 em{font-style:normal;color:#cfe3f1;font-weight:500}
+.hero .sub{font-size:20px;color:#d3e2ec;max-width:48ch}
+.langs{display:flex;gap:8px;flex-wrap:wrap}
+.lang{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 16px;font-size:14px;color:#fff;font-family:var(--en)}
+.glass{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);border-radius:22px;padding:22px 24px;color:#fff;display:flex;flex-direction:column;gap:10px;max-width:380px;justify-self:start}
+.glass .q{font-family:var(--en);font-style:italic;font-size:22px;line-height:1.35;direction:ltr;text-align:left}
+.glass small{color:#c9dbe8;font-size:14px}
+
+/* fear band */
+.band{background:var(--night);color:#fff;overflow:hidden;position:relative}
+.band::before{content:"";position:absolute;inset:auto -10% -40% auto;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(rgba(109,150,180,.25),transparent 65%)}
+.band .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;position:relative}
+@media (max-width:900px){.band .in{grid-template-columns:1fr}}
+.band h2{color:#fff}
+.band h2 em{font-style:normal;color:var(--blue-soft)}
+.band p{color:#bcd0de;font-size:18px;margin-top:18px;max-width:46ch}
+.band .chap{color:var(--blue-soft)}
+.clocks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.clock{border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:4px;min-height:170px;position:relative;overflow:hidden}
+.clock.ny{background:linear-gradient(160deg,#0b1d2e,#15324a);border:1px solid #ffffff14}
+.clock.tlv{background:linear-gradient(160deg,#86b7d9,#d6e9f4);color:var(--navy-deep)}
+.clock .city{font-family:var(--en);font-size:15px;opacity:.85;direction:ltr;text-align:left}
+.clock .t{font-family:var(--en);font-size:clamp(40px,5vw,60px);font-weight:700;direction:ltr;text-align:left;font-variant-numeric:tabular-nums;line-height:1}
+.clock .s{font-size:15px;margin-top:auto}
+.clock.ny::before{content:"";position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:30px 40px 0 #fff8,120px 20px 0 #fff6,200px 60px 0 #fff9,90px 90px 0 #fff5,170px 120px 0 #fff7,240px 30px 0 #fff6;opacity:.8;top:0;left:0}
+.clock.tlv::before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:radial-gradient(#fff6b0,#ffd86a00 70%);top:-20px;left:-20px}
+.update{grid-column:1/-1;background:#fff;color:var(--ink);border-radius:20px;padding:18px 20px;box-shadow:0 20px 50px rgba(0,0,0,.35);direction:ltr;text-align:left;font-family:var(--en);display:flex;flex-direction:column;gap:10px}
+.update .hd{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);font-family:var(--body)}
+.update .hd b{color:var(--navy-deep);font-family:var(--en);font-size:14px}
+.update h4{margin:0;font-size:18px;color:var(--navy-deep)}
+.update ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:14.5px}
+@media (max-width:520px){.update ul{grid-template-columns:1fr}}
+.update li{display:flex;gap:8px;align-items:baseline}
+.update li i{font-style:normal;color:var(--ok);font-weight:700}
+.update li.next i{color:var(--sand)}
+.update .ph{display:flex;gap:6px}
+.update .ph span{width:46px;height:34px;border-radius:6px;background:url("c/villa_living_in.jpg") center/cover}
+.update .ph span:nth-child(2){background-position:30% 70%}.update .ph span:nth-child(3){background-position:80% 40%}
+.illus{font-size:12px;color:#8fa9bd;text-align:left;grid-column:1/-1;margin-top:-4px}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media (max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.num{padding:30px 22px;display:flex;flex-direction:column;gap:8px;border-inline-start:1px solid var(--line)}
+.num:first-child{border-inline-start:0}
+@media (max-width:860px){.num:nth-child(3){border-inline-start:0}.num:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.num .n{font-family:var(--head);font-size:clamp(40px,5vw,60px);font-weight:500;color:var(--navy);font-variant-numeric:tabular-nums;direction:ltr;text-align:right;line-height:1}
+.num .l{color:var(--muted);font-size:15px}
+.srcs{font-size:12px;color:var(--muted);margin-top:14px}
+
+/* paths overview */
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.paths{grid-template-columns:1fr}}
+.path{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:30px 28px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;transition:transform .35s ease,box-shadow .35s ease,border-color .35s}
+.path:hover,.path:focus-visible{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--blue-soft);outline:none}
+.path .L{font-family:var(--head);font-size:64px;line-height:.9;color:var(--mist);font-weight:900}
+.path .goal{font-size:13px;letter-spacing:.12em;color:var(--blue);font-weight:500}
+.path h3{font-size:27px}
+.path p{color:var(--muted);font-size:15.5px}
+.path .fit{margin-top:auto;background:var(--sky);border-radius:14px;padding:12px 14px;font-size:14.5px;color:var(--navy-deep)}
+.path .go{font-size:14px;color:var(--navy);font-weight:500}
+.aside{margin-top:20px;display:flex;gap:14px;align-items:flex-start;background:var(--sand-soft);border-radius:18px;padding:18px 22px;font-size:15.5px}
+.aside b{color:var(--navy-deep)}
+
+/* concept groups */
+.group{margin-top:clamp(64px,8vw,96px)}
+.ghead{display:flex;align-items:baseline;gap:18px;margin-bottom:26px;flex-wrap:wrap}
+.ghead .L{font-family:var(--head);font-size:54px;color:var(--navy);font-weight:900;line-height:1}
+.ghead h3{font-size:30px}
+.ghead span{color:var(--muted)}
+.concepts{display:flex;flex-direction:column;gap:28px}
+.concept{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--paper);border-radius:30px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.concept.flip .vis{order:2}
+@media (max-width:900px){.concept{grid-template-columns:1fr}.concept.flip .vis{order:0}}
+.vis{position:relative;min-height:440px;overflow:hidden;background:var(--mist)}
+.txt{padding:40px 38px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.txt .kind{font-family:var(--en);color:var(--sand);font-size:14px;font-weight:700;letter-spacing:.12em;direction:ltr;text-align:right}
+.txt h3{font-size:clamp(28px,3vw,36px)}
+.txt .tag-en{font-family:var(--en);font-style:italic;color:var(--blue);font-size:21px;direction:ltr;text-align:right;line-height:1.35}
+.beats{display:flex;flex-direction:column;gap:12px;margin:6px 0;border-inline-start:1px solid var(--line);padding-inline-start:18px}
+.beat{display:flex;flex-direction:column;gap:2px;position:relative}
+.beat::before{content:"";position:absolute;inset-inline-start:-23px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--sand)}
+.beat .k{font-size:12.5px;color:var(--navy);font-weight:700;letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:13px;background:var(--sky);border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--navy)}
+.why{border-top:1px solid var(--line);padding-top:14px;font-size:15.5px;color:var(--ink)}
+.why b{color:var(--navy-deep)}
+
+/* visual: the door */
+.door{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#1c3a52,#06131d 75%);display:grid;place-items:center;perspective:1100px}
+.door .frame{position:relative;perspective:700px;width:min(230px,52%);aspect-ratio:9/19;border:10px solid #2a4459;border-bottom:none;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#fff8e8,#ffe9bf);box-shadow:0 0 120px 30px rgba(255,226,170,.28)}
+.door .inside{position:absolute;inset:14% 34% auto 8%;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.door .inside span{background:#fff;border-radius:8px;padding:6px 8px;font-family:var(--en);direction:ltr;text-align:left;font-size:11px;color:var(--navy-deep);box-shadow:0 4px 10px rgba(140,100,40,.18);display:flex;gap:6px}
+.door .inside span i{font-style:normal;color:var(--ok);font-weight:700}
+.door .leaf{position:absolute;inset:0;transform-origin:right center;background:linear-gradient(90deg,#123047,#1a425f 60%,#163a54);border-radius:3px 3px 0 0;box-shadow:inset 0 0 0 7px #10293d;animation:open 7s ease-in-out infinite;backface-visibility:hidden}
+.door .leaf::before{content:"";position:absolute;inset:12% 14% 56%;border:2px solid #24506f;border-radius:3px}
+.door .leaf::after{content:"";position:absolute;inset:52% 14% 10%;border:2px solid #24506f;border-radius:3px}
+.door .knob{position:absolute;left:12%;top:50%;width:12px;height:12px;border-radius:50%;background:#c9a86a;box-shadow:0 0 6px #000a}
+.door .no{position:absolute;top:5%;left:50%;transform:translateX(-50%);font-family:var(--en);color:#c9a86a;font-size:15px}
+@keyframes open{0%,22%{transform:rotateY(0)}48%,78%{transform:rotateY(-74deg)}100%{transform:rotateY(0)}}
+.door .floor{position:absolute;bottom:0;left:0;right:0;height:18%;background:linear-gradient(180deg,#0d2232,#050f17)}
+.door .cap{position:absolute;z-index:2;top:22px;left:22px;right:22px;font-family:var(--en);direction:ltr;text-align:left;color:#9fc0da;font-size:14px;font-style:italic}
+
+/* visual: two time zones */
+.tz{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.tz>div{position:relative;padding:22px 22px 150px;display:flex;flex-direction:column;gap:14px}
+.tz .night{background:linear-gradient(180deg,#081624,#173a57)}
+.tz .day{background:linear-gradient(180deg,#9cc6e3,#eaf4fa)}
+.tz .lbl{font-family:var(--en);direction:ltr;text-align:left;font-size:14px}
+.tz .night .lbl{color:#9fc0da}.tz .day .lbl{color:var(--navy-deep)}
+.tz .big{font-family:var(--en);font-size:44px;font-weight:700;direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+.tz .night .big{color:#fff}.tz .day .big{color:var(--navy-deep)}
+.win{width:70%;aspect-ratio:3/4;margin:0 auto;border-radius:6px;border:3px solid #2b4c68;background:linear-gradient(180deg,#0c2234,#1d4566);position:relative}
+.win::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49%,#2b4c68 49% 51%,transparent 51%),linear-gradient(0deg,transparent 49%,#2b4c68 49% 51%,transparent 51%)}
+.drop{width:70%;margin:0 auto;aspect-ratio:3/4;border-radius:6px;background:url("c/villa_living_in.jpg") center/cover;position:relative;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.drop i{position:absolute;top:8%;left:46%;width:7px;height:11px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#5fa8d8;animation:fall 1.8s infinite ease-in}
+@keyframes fall{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(140px);opacity:0}}
+.mini{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:min(330px,86%);background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 14px 34px rgba(0,0,0,.3);font-family:var(--en);direction:ltr;text-align:left;font-size:12.5px;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+.mini b{font-size:14px;color:var(--navy-deep)}
+.mini span i{font-style:normal;color:var(--ok);font-weight:700;margin-right:5px}
+
+/* visual: keys envelope */
+.keysv{position:absolute;inset:0;background:linear-gradient(rgba(20,30,40,.35),rgba(20,30,40,.55)),url("c/villa_living_in.jpg") center/cover;filter:saturate(.75);display:grid;place-items:center}
+.envl{position:relative;width:min(340px,78%);aspect-ratio:3/2;background:#f7f0e3;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(-4deg);padding:22px 24px;direction:ltr;text-align:left;overflow:hidden}
+.envl::before{content:"";position:absolute;inset:0;border:9px solid transparent;border-image:repeating-linear-gradient(45deg,#b8312f 0 12px,#f7f0e3 12px 20px,#1f4e8c 20px 32px,#f7f0e3 32px 40px) 9;pointer-events:none}
+.envl .to{font-family:var(--script);font-size:30px;color:var(--navy-deep);line-height:1.1;margin-top:28px}
+.envl .from{font-family:var(--en);font-size:12px;color:#7a6a55;letter-spacing:.08em}
+.envl .stamp{position:absolute;top:18px;right:20px;width:46px;height:56px;background:#fff;outline:2px dashed #c9b693;outline-offset:-4px;display:grid;place-items:center;font-family:var(--en);font-size:10px;color:var(--navy)}
+.keysv svg{position:absolute;width:min(150px,34%);bottom:16%;left:14%;transform:rotate(18deg);filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
+.photo{position:absolute;top:13%;right:11%;width:min(120px,26%);aspect-ratio:4/5;background:#fff;padding:7px 7px 22px;box-shadow:0 16px 30px rgba(0,0,0,.4);transform:rotate(7deg)}
+.photo div{width:100%;height:100%;background:url("c/villa_deck.jpg") center/cover;filter:sepia(.6) saturate(.8)}
+
+/* visual: 30 seconds series */
+.phonewrap{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#ffffff,#d8e6f0)}
+.phone{width:min(230px,58%);aspect-ratio:9/19;border-radius:32px;border:7px solid #10202c;background:url("c/maayan.jpg") 64% center/cover;position:relative;box-shadow:0 30px 60px rgba(10,54,80,.35);overflow:hidden}
+.phone .q{position:absolute;top:12%;right:8px;left:8px;background:rgba(255,255,255,.95);border-radius:12px;padding:8px 10px;font-family:var(--en);direction:ltr;font-size:12.5px;line-height:1.35;color:var(--ink);font-weight:700;text-align:left}
+.phone .bar{position:absolute;bottom:7%;left:8px;right:8px;display:grid;grid-template-columns:4fr 6fr 20fr;gap:3px}
+.phone .bar span{height:4px;border-radius:2px;background:rgba(255,255,255,.45)}
+.phone .bar span:first-child{background:#fff}
+.phone .cap{position:absolute;bottom:11%;right:8px;left:8px;text-align:center;color:#fff;font-weight:700;font-size:12px;text-shadow:0 2px 6px rgba(0,0,0,.7);font-family:var(--en);direction:ltr}
+.segs{position:absolute;display:flex;flex-direction:column;gap:8px;top:50%;transform:translateY(-50%);right:6%}
+.segs span{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:13px;color:var(--navy-deep);box-shadow:0 8px 20px rgba(10,54,80,.12)}
+.segs span b{font-family:var(--en);color:var(--sand);margin-inline-end:6px}
+@media (max-width:520px){.segs{display:none}}
+
+/* working models */
+.models{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.models{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.models{grid-template-columns:1fr}}
+.model{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:26px 22px;display:flex;flex-direction:column;gap:10px}
+.model .ic{width:48px;height:48px;border-radius:14px;background:var(--sky);display:grid;place-items:center}
+.model .ic svg{width:24px;height:24px;stroke:var(--navy);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.model p{color:var(--muted);font-size:15px}
+.extras{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.extras .t{color:var(--muted);font-size:15px;margin-inline-end:6px}
+.extras span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:14.5px;color:var(--navy-deep)}
+
+/* work */
+.subhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 20px;flex-wrap:wrap}
+.subhead h3{font-size:26px}
+.subhead span{color:var(--muted);font-size:15px}
+.tours{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:860px){.tours{grid-template-columns:1fr}}
+.tourc{position:relative;display:block;border-radius:28px;overflow:hidden;aspect-ratio:16/12;text-decoration:none;color:#fff;box-shadow:var(--shadow);isolation:isolate}
+.tourc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);z-index:-2}
+.tourc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,26,40,.92) 0%,rgba(7,26,40,.35) 45%,rgba(7,26,40,0) 70%);z-index:-1}
+.tourc .body p{text-wrap:pretty}
+@media (max-width:600px){.tourc{aspect-ratio:4/5}}
+.tourc:hover img,.tourc:focus-visible img{transform:scale(1.06)}
+.tourc:focus-visible{outline:3px solid var(--blue-soft);outline-offset:3px}
+.tourc .badge{position:absolute;top:18px;right:18px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px);border-radius:999px;padding:6px 14px;font-size:13px}
+.tourc .badge i{width:8px;height:8px;border-radius:50%;background:#6fe3b0;box-shadow:0 0 0 0 rgba(111,227,176,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(111,227,176,0)}100%{box-shadow:0 0 0 0 rgba(111,227,176,0)}}
+.tourc .play{position:absolute;top:36%;left:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(8px);display:grid;place-items:center;transition:transform .4s,background .4s}
+.tourc .play svg{width:30px;height:30px;fill:#fff;margin-left:4px}
+.tourc:hover .play{transform:translate(-50%,-50%) scale(1.1);background:rgba(255,255,255,.3)}
+.tourc .body{position:absolute;bottom:0;right:0;left:0;padding:26px 28px;display:flex;flex-direction:column;gap:6px}
+.tourc .body h3{color:#fff;font-size:clamp(24px,2.6vw,32px)}
+.tourc .body p{color:#d3e2ec;font-size:15.5px;max-width:44ch}
+.tourc .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap}
+.tourc .tags{display:flex;gap:6px;flex-wrap:wrap}
+.tourc .tags span{font-size:12.5px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 11px}
+.tourc .cta{background:#fff;color:var(--navy-deep);border-radius:999px;padding:9px 18px;font-weight:500;font-size:15px;white-space:nowrap}
+.films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:56px}
+@media (max-width:860px){.films{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.films{grid-template-columns:1fr}}
+.reel{background:var(--paper);border-radius:24px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.reel video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#0a3650;display:block}
+.reel .c{padding:14px 18px;display:flex;flex-direction:column;gap:2px}
+.reel .c b{font-family:var(--head);font-size:20px;color:var(--navy-deep)}
+.reel .c span{font-size:14px;color:var(--muted)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;border-top:1px solid var(--line)}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.step{padding:28px 22px 10px;display:flex;flex-direction:column;gap:8px;position:relative;border-inline-start:1px solid var(--line)}
+.step:first-child{border-inline-start:0}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--en);font-size:15px;font-weight:700;color:var(--sand);letter-spacing:.1em}
+.step p{color:var(--muted);font-size:15px}
+.approve{margin-top:26px;color:var(--navy);font-weight:500}
+
+/* close */
+.close{background:linear-gradient(180deg,rgba(7,26,40,.84),rgba(7,26,40,.95)),url("c/villa_deck.jpg") center/cover;color:#fff}
+.close .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+@media (max-width:900px){.close .in{grid-template-columns:1fr}}
+.close h2{color:#fff}
+.close p{color:#d3e3ee;font-size:19px;max-width:44ch;margin-top:16px}
+.close .script{color:var(--blue-soft)}
+.qs{display:flex;flex-direction:column;gap:12px;counter-reset:q}
+.qs li{list-style:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px 20px 16px 20px;font-size:17.5px;display:flex;gap:14px;align-items:baseline}
+.qs li::before{counter-increment:q;content:counter(q);font-family:var(--en);color:var(--sand);font-weight:700;font-size:20px}
+.qs{margin:0;padding:0}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--navy-deep);text-decoration:none;border-radius:999px;padding:12px 24px;font-weight:500;font-size:16px;margin-top:24px}
+footer{background:var(--night);color:#9fbad0;font-size:14px}
+footer .in{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:22px}
+footer img{height:26px;width:auto}
+
+@media (prefers-reduced-motion:reduce){.hero .bg,.drop i,.door .leaf,.tourc .badge i{animation:none}.door .leaf{transform:rotateY(-60deg)}.tourc img{transition:none}}
+[hidden]{display:none!important}
+[id]{scroll-margin-top:84px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <div class="pair"><img src="c/ws_logo.png" alt="Wellspring Israel"><span class="x">×</span><img src="c/orel_logo.png" alt="Orel Levi"></div>
+    <nav aria-label="ניווט בדף"><a href="#insight">התובנה</a><a href="#paths">המסלולים</a><a href="#work">עבודות</a><a href="#start">מתחילים</a></nav>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+
+<section class="hero">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="in">
+    <div class="box">
+      <span class="script">Peace of mind… home and away</span>
+      <h1>לשחרר את הדירה,<br><em>בלי לאבד שליטה.</em></h1>
+      <p class="sub">סרטוני AI שיווקיים ל-Wellspring, שמראים לבעלי נכסים בחו״ל מה קורה בדירה שלהם כשהם לא שם.</p>
+      <div class="langs"><span class="lang">English</span><span class="lang">Français</span><span class="lang">עברית</span></div>
+    </div>
+    <div class="glass">
+      <span class="q">You can let go without losing control.</span>
+      <small>ההבטחה שהסרטים יכולים לבנות סביב Wellspring</small>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="insight">
+  <div class="in">
+    <div>
+      <div class="chap"><b>01</b>התובנה</div>
+      <h2>הם לא מפחדים מהנזילה.<br><em>הם מפחדים להיות האחרונים שיודעים.</em></h2>
+      <p>מי שגר רחוק רוצה להפסיק להתעסק בדירה, אבל חושש להעביר אותה לידיים של מישהו אחר. הוא שואל את עצמו אם התיקון באמת בוצע, כמה זה עלה ומי שומר על האינטרסים שלו.</p>
+      <p>ככה זה נראה מבחוץ. את עובדת עם הלקוחות האלה מאז 2013, ונשמח לשמוע אם זה מה שאת שומעת מהם.</p>
+    </div>
+    <div class="clocks" aria-label="השעה עכשיו בניו יורק ובתל אביב">
+      <div class="clock ny"><span class="city">New York</span><span class="t" id="tNY">--:--</span><span class="s">בעל הדירה ישן</span></div>
+      <div class="clock tlv"><span class="city">Tel Aviv</span><span class="t" id="tTLV">--:--</span><span class="s">Wellspring כבר בדירה</span></div>
+      <div class="update">
+        <div class="hd"><b>Wellspring Israel</b><span>07:02</span></div>
+        <h4>Kitchen ceiling leak, handled</h4>
+        <ul>
+          <li><i>✓</i>Water stopped at 03:40</li>
+          <li><i>✓</i>Plumber on site, invoice attached</li>
+          <li><i>✓</i>Building committee informed</li>
+          <li class="next"><i>→</i>Insurance claim opened</li>
+        </ul>
+        <div class="ph" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+      <span class="illus">המחשה</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="in">
+    <div class="sec-head">
+      <div class="chap"><b>02</b>השוק</div>
+      <h2>הקהל שלכם גדל.</h2>
+      <p class="lead">יותר יהודים בחו״ל קונים דירה בישראל. רובם יחליטו על מי לסמוך מתוך מה שיראו בטלפון.</p>
+    </div>
+    <div class="nums">
+      <div class="num"><span class="n">~1,900</span><span class="l">דירות שקנו תושבי חוץ ב-2024, עלייה של 50%</span></div>
+      <div class="num"><span class="n">+45%</span><span class="l">עלייה מצרפת ב-2025</span></div>
+      <div class="num"><span class="n">49%</span><span class="l">מהרוכשים מחו״ל הם אמריקאים</span></div>
+      <div class="num"><span class="n">2013</span><span class="l">Wellspring מלווה בעלי נכסים מאז</span></div>
+    </div>
+    <p class="srcs">מקורות: גלובס 1.2025, JNS 12.2025, ynet 2026</p>
+  </div>
+</section>
+
+<section style="padding-top:0" id="paths">
+  <div class="in">
+    <div class="sec-head">
+      <div class="chap"><b>03</b>שלושה מסלולים</div>
+      <h2>מאיפה מתחילים? תלוי מה הכי חשוב לך עכשיו.</h2>
+      <p class="lead">לכל מטרה מתאים סרט אחר. נבחר יחד את המסלול, ורק אז נכתוב את הסרט.</p>
+    </div>
+    <div class="paths">
+      <a class="path" href="#pathA"><span class="L">A</span><span class="goal">אמון</span><h3>להביא בעלי נכסים חדשים</h3><p>סרט אחד שמראה למי שגר רחוק איך נראה הטיפול בדירה שלו.</p><span class="fit">מתאים אם המטרה היא לגייס לקוחות חדשים מחו״ל.</span><span class="go">לשני הרעיונות ←</span></a>
+      <a class="path" href="#pathB"><span class="L">B</span><span class="goal">שירות ממוקד</span><h3>ירושות</h3><p>סרט רגשי לקהל עם צורך ברור: מי שירש דירה בישראל ולא יודע מאיפה להתחיל.</p><span class="fit">מתאים אם ירושות הן תחום שאת רוצה להגדיל.</span><span class="go">לרעיון ←</span></a>
+      <a class="path" href="#pathC"><span class="L">C</span><span class="goal">סמכות מקצועית</span><h3>סדרה קבועה</h3><p>סרטונים קצרים שעונים על השאלות שבעלי נכסים שואלים, בקול שלך.</p><span class="fit">מתאים לנוכחות קבועה ברשתות ולפניות לאורך זמן.</span><span class="go">לפורמט ←</span></a>
+    </div>
+    <div class="aside"><span aria-hidden="true">🏠</span><p><b>ומה עם הדירות במודיעין?</b> זה קהל אחר, עם סיבה אחרת לקנות. אם זה בראש סדר העדיפויות, מגיע לו סרט משלו.</p></div>
+
+    <div class="group" id="pathA">
+      <div class="ghead"><span class="L">A</span><h3>אמון</h3><span>שתי דרכים לספר את אותו סיפור</span></div>
+      <div class="concepts">
+
+        <article class="concept">
+          <div class="vis" aria-label="דלת שנפתחת אל דירה מסודרת">
+            <div class="door">
+              <span class="cap">What happens behind this door?</span>
+              <div class="frame">
+                <div class="inside"><span><i>✓</i>Inspected</span><span><i>✓</i>Documented</span><span><i>✓</i>Repaired</span><span><i>✓</i>Owner updated</span></div>
+                <div class="leaf"><span class="no">12</span><span class="knob"></span></div>
+              </div>
+              <div class="floor"></div>
+            </div>
+          </div>
+          <div class="txt">
+            <span class="kind">A1 · BRAND FILM</span>
+            <h3>הדלת</h3>
+            <span class="tag-en">Out of sight. Never out of your hands.</span>
+            <div class="beats">
+              <div class="beat"><span class="k">פתיחה</span><span>מסדרון בבניין בישראל, ודלת סגורה. קאט לבעל הדירה בבית שלו בחו״ל, מול הטלפון. <span class="en">"When your home is thousands of miles away, what happens behind this door?"</span></span></div>
+              <div class="beat"><span class="k">באמצע</span><span>מה שהוא מדמיין: נזילה שמתפשטת, מעטפה שאף אחד לא פתח, חשבון שהוא לא מבין. הסאונד מתגבר.</span></div>
+              <div class="beat"><span class="k">המפנה</span><span>הדלת נפתחת. בפנים הכול מסודר: בדיקה, תיעוד, תיקון, ועדכון שמגיע אליו לטלפון.</span></div>
+              <div class="beat"><span class="k">סיום</span><span>הוא קורא את העדכון, מניח את הטלפון על השולחן וחוזר לארוחה עם המשפחה. הפעם הוא לא בודק שוב.</span></div>
+            </div>
+            <div class="chips"><span class="chip">35–45 שניות</span><span class="chip">רוחבי + אנכי</span><span class="chip">אנגלית · צרפתית</span></div>
+            <p class="why"><b>למה זה עובד:</b> הדלת היא הגבול בין מה שהבעלים יודע למה שהוא לא יודע. הסרט לא מבטיח דירה מושלמת. הוא מראה שתמיד יודעים מה קורה בה.</p>
+          </div>
+        </article>
+
+        <article class="concept flip">
+          <div class="vis" aria-label="שני אזורי זמן">
+            <div class="tz">
+              <div class="night"><span class="lbl">New York</span><span class="big">03:12</span><div class="win"></div></div>
+              <div class="day"><span class="lbl">Tel Aviv</span><span class="big">10:12</span><div class="drop"><i></i></div></div>
+            </div>
+            <div class="mini"><b>Your apartment · 07:02</b><span><i>✓</i>Leak stopped, photos attached</span><span><i>✓</i>Repair done, invoice attached</span></div>
+          </div>
+          <div class="txt">
+            <span class="kind">A2 · BRAND FILM</span>
+            <h3>שני אזורי זמן</h3>
+            <span class="tag-en">While you sleep, we're already there.</span>
+            <div class="beats">
+              <div class="beat"><span class="k">פתיחה</span><span>שלוש בלילה בניו יורק. בתל אביב, מים מטפטפים מהתקרה בדירה שלו.</span></div>
+              <div class="beat"><span class="k">באמצע</span><span>המסך מתפצל. הוא ישן, ובתל אביב כבר עוצרים את הנזילה, מתעדים ומדברים עם הוועד ועם הביטוח.</span></div>
+              <div class="beat"><span class="k">סיום</span><span>הוא מתעורר לעדכון מסודר: מה קרה, תמונות, מה נעשה, כמה עלה ומה עוד נשאר.</span></div>
+            </div>
+            <div class="chips"><span class="chip">30–45 שניות</span><span class="chip">רוחבי + אנכי</span><span class="chip">אנגלית · צרפתית</span></div>
+            <p class="why"><b>למה זה עובד:</b> הוא לא מקבל רק הרגעה. הוא מקבל ודאות, וזה בדיוק מה שחסר למי שגר רחוק.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="group" id="pathB">
+      <div class="ghead"><span class="L">B</span><h3>ירושות</h3><span>כשנכס הוא גם זיכרון</span></div>
+      <div class="concepts">
+        <article class="concept">
+          <div class="vis" aria-label="מעטפה מישראל, מפתח ותמונה">
+            <div class="keysv">
+              <div class="photo"><div></div></div>
+              <div class="envl"><span class="stamp">ISRAEL</span><span class="from">FROM: TEL AVIV</span><div class="to">To London</div></div>
+              <svg viewBox="0 0 160 60" aria-hidden="true"><defs><linearGradient id="br" x1="0" x2="1"><stop offset="0" stop-color="#e7c98a"/><stop offset=".5" stop-color="#b98b45"/><stop offset="1" stop-color="#d9b36c"/></linearGradient></defs><circle cx="28" cy="30" r="22" fill="none" stroke="url(#br)" stroke-width="9"/><rect x="48" y="25" width="104" height="10" rx="3" fill="url(#br)"/><rect x="120" y="35" width="8" height="15" fill="url(#br)"/><rect x="136" y="35" width="8" height="11" fill="url(#br)"/></svg>
+            </div>
+          </div>
+          <div class="txt">
+            <span class="kind">B · INHERITANCE</span>
+            <h3>המפתחות</h3>
+            <span class="tag-en">Some things are worth more than property.</span>
+            <div class="beats">
+              <div class="beat"><span class="k">פתיחה</span><span>לונדון. מעטפה מישראל, ובתוכה המפתח לדירה של אבא.</span></div>
+              <div class="beat"><span class="k">באמצע</span><span>הדירה כמו שנשארה: שעון ישן, ניירת, תמונה משפחתית על המדף. הוא לא יודע מה לשמור, מה לעשות עם הדירה ואיך מתחילים מרחוק.</span></div>
+              <div class="beat"><span class="k">סיום</span><span>בלונדון מגיעה חבילה מישראל. בתוכה התמונה מהמדף. הוא מניח אותה בבית שלו.</span></div>
+            </div>
+            <div class="chips"><span class="chip">45–60 שניות</span><span class="chip">אנגלית · צרפתית</span><span class="chip">קמפיין ממוקד</span></div>
+            <p class="why"><b>למה זה עובד:</b> זה לא סרט על שיפוץ. זה סרט על מי שמבין שיש דברים שאי אפשר למדוד בשווי של נכס.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="group" id="pathC">
+      <div class="ghead"><span class="L">C</span><h3>סמכות מקצועית</h3><span>סדרה קבועה, בקול שלך</span></div>
+      <div class="concepts">
+        <article class="concept flip">
+          <div class="vis" aria-label="סרטון קצר בטלפון">
+            <div class="phonewrap">
+              <div class="phone"><div class="q">Your tenant stopped paying rent. Now what?</div><div class="cap">30 seconds before you make a mistake</div><div class="bar"><span></span><span></span><span></span></div></div>
+              <div class="segs"><span><b>0–4</b>הבעיה</span><span><b>4–10</b>הדילמה</span><span><b>10–30</b>התשובה</span></div>
+            </div>
+          </div>
+          <div class="txt">
+            <span class="kind">C · SERIES</span>
+            <h3>30 שניות לפני שטועים</h3>
+            <span class="tag-en">30 Seconds Before You Make a Mistake.</span>
+            <div class="beats">
+              <div class="beat"><span class="k">הפורמט</span><span>כל פרק נפתח בסצנה קצרה של הבעיה, ממשיך לדילמה של בעל הדירה, ונגמר בתשובה שלך.</span></div>
+              <div class="beat"><span class="k">דוגמאות</span><span>השוכר הפסיק לשלם. ירשתי דירה, מה עכשיו? מכתב ארנונה שאני לא מבין.</span></div>
+              <div class="beat"><span class="k">הקול</span><span>הקלטה אמיתית שלך, גם מהטלפון. בלי יום צילום. תאום דיגיטלי רק אם תרצי, ובשקיפות מול הקהל.</span></div>
+            </div>
+            <div class="chips"><span class="chip">4–8 פרקים בחודש</span><span class="chip">אנכי לרשתות</span><span class="chip">3 שפות</span></div>
+            <p class="why"><b>למה זה עובד:</b> מי שקיבל תשובה טובה לפני שטעה, זוכר מי נתן אותה. כל פרק הוא שיחת היכרות ראשונה.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--paper)">
+  <div class="in">
+    <div class="sec-head">
+      <div class="chap"><b>04</b>איך עובדים יחד</div>
+      <h2>ארבע דרכים להתחיל.</h2>
+      <p class="lead">אפשר להתחיל קטן ולבדוק את הכיוון, ואפשר לבנות נוכחות קבועה. נחליט לפי המטרה.</p>
+    </div>
+    <div class="models">
+      <div class="model"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9z"/></svg></span><h3>פיילוט</h3><p>סרט אחד, כדי לבדוק את הכיוון לפני שממשיכים.</p></div>
+      <div class="model"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>חבילת מותג</h3><p>סרט מרכזי, וגרסאות קצרות לכל רשת.</p></div>
+      <div class="model"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><h3>קמפיין שירות</h3><p>סרט ומודעות לקהל אחד, כמו ירושות.</p></div>
+      <div class="model"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><h3>ליווי חודשי</h3><p>סדרה קבועה באותה שפה עיצובית, חודש אחרי חודש.</p></div>
+    </div>
+    <div class="extras"><span class="t">ומה עוד אפשר לבנות סביב זה:</span><span>סיורים בנכסים</span><span>דף נחיתה לכל שפה</span><span>דוח וידאו לבעלים אחרי ביקור</span><span>מענה בוואטסאפ באנגלית</span></div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="in">
+    <div class="sec-head">
+      <div class="chap"><b>05</b>עבודות</div>
+      <h2>ככה נראה נדל״ן שאני מפיק.</h2>
+      <p class="lead">הכול נוצר ב-AI, בלי צילומים בשטח. שני סיורים שאפשר להיכנס אליהם עכשיו, ושלושה סרטים.</p>
+    </div>
+
+    <div class="subhead"><h3>סיורים אינטראקטיביים</h3><span>לוחצים ונכנסים</span></div>
+    <div class="tours">
+      <a class="tourc" href="https://leviorel1106.github.io/akademia-tour-804f/villa-walk/" target="_blank" rel="noopener">
+        <img src="c/tour_villa.jpg" alt="הבריכה והדק של הווילה בשקיעה">
+        <span class="badge"><i></i>סיור חי</span>
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+        <div class="body">
+          <h3>וילה על המצוק, קיסריה</h3>
+          <p>הולכים בעצמכם מהבריכה, דרך הפרגולה ואל הסלון, עד הנוף לים. בית שעוד לא נבנה.</p>
+          <div class="row"><div class="tags"><span>הליכה חופשית</span><span>סיור מודרך</span></div><span class="cta">כניסה לווילה ↗</span></div>
+        </div>
+      </a>
+      <a class="tourc" href="https://leviorel1106.github.io/akademia-tour-804f/" target="_blank" rel="noopener">
+        <img src="c/tour_sderot.jpg" alt="השכונה החדשה בשדרות מהאוויר">
+        <span class="badge"><i></i>סיור 360°</span>
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+        <div class="body">
+          <h3>שכונה חדשה, שדרות</h3>
+          <p>שבע תחנות: מהאוויר, דרך הפארק והלובי, עד הדירה והמרפסת. מסתכלים לכל כיוון.</p>
+          <div class="row"><div class="tags"><span>360°</span><span>7 תחנות</span></div><span class="cta">כניסה לשכונה ↗</span></div>
+        </div>
+      </a>
+    </div>
+
+    <div class="subhead" style="margin-top:64px"><h3>סרטים</h3><span>לוחצים לניגון</span></div>
+    <div class="films" style="margin-top:0">
+      <div class="reel"><video src="v/sderot1.mp4" poster="v/sderot1.jpg" controls playsinline preload="none"></video><div class="c"><b>תקומת ישראל, שדרות</b><span>קמפיין ״דווקא עכשיו עוברים לשדרות״ · 20 שניות</span></div></div>
+      <div class="reel"><video src="v/sderot2.mp4" poster="v/sderot2.jpg" controls playsinline preload="none"></video><div class="c"><b>שכונת האקדמיה, שדרות</b><span>אותו קמפיין, משפחה אחרת · 20 שניות</span></div></div>
+      <div class="reel"><video src="v/villa.mp4" poster="v/villa.jpg" controls playsinline preload="none"></video><div class="c"><b>וילה בקיסריה</b><span>משלד בטון לבית גמור · 11 שניות</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--paper)">
+  <div class="in">
+    <div class="sec-head">
+      <div class="chap"><b>06</b>איך עובדים</div>
+      <h2>ארבעה שלבים, ואת מאשרת כל אחד.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>בריף</h3><p>מטרה, קהל ושירות. בוחרים מסלול.</p></div>
+      <div class="step"><h3>רעיון ותסריט</h3><p>כותבים יחד את הסרט, מילה במילה.</p></div>
+      <div class="step"><h3>סטוריבורד</h3><p>תמונה לכל רגע בסרט, לפני שמפיקים שנייה אחת.</p></div>
+      <div class="step"><h3>הפקה ומסירה</h3><p>קריינות, מוזיקה וכתוביות, בכל שפה ובכל פורמט.</p></div>
+    </div>
+    <p class="approve">לא ממשיכים לשלב הבא בלי האישור שלך.</p>
+  </div>
+</section>
+
+<section class="close" id="start">
+  <div class="in">
+    <div>
+      <span class="script">Let's begin</span>
+      <h2>מתחילים משיחה, לא מסרט.</h2>
+      <p>שלוש שאלות, ומהן נדע מאיזה מסלול להתחיל.</p>
+      <a class="btn" href="https://orellevi.co.il" target="_blank" rel="noopener">orellevi.co.il</a>
+    </div>
+    <ol class="qs">
+      <li>איזה לקוח הכי היית רוצה לקבל מחר בבוקר?</li>
+      <li>איזה שירות הכי חשוב לך להגדיל השנה?</li>
+      <li>איפה הסרט יעבוד: באתר, ברשתות, במודעות או בשליחה אישית ללקוח?</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="in"><img src="c/orel_logo.png" alt="Orel Levi"><span>אוראל לוי | יצירת תוכן והפקות AI</span></div>
+</footer>
+
+<script>
+(() => {
+  const fmt = tz => { try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz }).format(new Date()); } catch (e) { return ''; } };
+  const tick = () => { const n = fmt('America/New_York'), t = fmt('Asia/Jerusalem'); if (n) document.getElementById('tNY').textContent = n; if (t) document.getElementById('tTLV').textContent = t; };
+  tick(); setInterval(tick, 20000);
+  const prog = document.getElementById('prog');
+  const onScroll = () => { const h = document.documentElement; const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight); prog.style.transform = 'scaleX(' + p.toFixed(3) + ')'; };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  document.querySelectorAll('video').forEach(v => v.addEventListener('play', () => document.querySelectorAll('video').forEach(o => { if (o !== v) o.pause(); })));
+})();
+</script>
+</body>
+</html>
